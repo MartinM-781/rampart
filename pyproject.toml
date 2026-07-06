@@ -1,0 +1,26 @@
+[project]
+name = "rampart"
+version = "0.0.1"
+description = "RAMPART — continuous adversarial validation platform (SIEM-aware, AI-native, EU-sovereign)"
+requires-python = ">=3.10"
+# Core engine has ZERO hard runtime deps (stdlib only) so the reasoning core
+# runs and is testable offline. Optional extras wire real providers/connectors.
+dependencies = []
+
+[project.optional-dependencies]
+# Installed where the live loop runs (user host): Mistral over HTTP needs nothing
+# beyond stdlib urllib, but we pin httpx as an alternative transport if desired.
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["engine"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.rampart]
+# House rules enforced by convention (see docs/architecture.md):
+#   - demo artifacts are suffixed __DEMO / __SAMPLE
+#   - established frameworks only (Caldera, Atomic Red Team, known ATT&CK TTPs)
+#   - clean-room: reconstructed from scratch, no legacy proprietary code
+demo_suffixes = ["__DEMO", "__SAMPLE"]

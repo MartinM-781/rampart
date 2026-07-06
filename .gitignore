@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Env / secrets (never commit MISTRAL_API_KEY)
+.env
+bench/wazuh/.env
+bench/wazuh/config/certs/
+*.local
+
+# Eval outputs
+eval/out/
+
+# OS
+.DS_Store
+
+# LLM cache (reproducible replays; never committed)
+.llm_cache/
+
+# Posture history (per-deployment, not committed)
+posture_history.json
+*.posture_history.json
+
+# Console posture history (per-deployment)
+console/.console_posture.json
+
+# Console web (Vite)
+console/web/node_modules/
+console/web/dist/

@@ -1,0 +1,604 @@
+[
+  {
+    "id": "T1110.001",
+    "name": "Brute Force: Password Guessing (SSH)",
+    "tactic": "credential_access",
+    "keywords": [
+      "ssh",
+      "sshd",
+      "authentication failure",
+      "failed password",
+      "invalid user",
+      "brute force",
+      "password guessing"
+    ]
+  },
+  {
+    "id": "T1110.003",
+    "name": "Brute Force: Password Spraying",
+    "tactic": "credential_access",
+    "keywords": [
+      "password spraying",
+      "spray",
+      "single password",
+      "many accounts",
+      "multiple users",
+      "low and slow"
+    ]
+  },
+  {
+    "id": "T1110.004",
+    "name": "Brute Force: Credential Stuffing",
+    "tactic": "credential_access",
+    "keywords": [
+      "credential stuffing",
+      "reused passwords",
+      "breached credentials",
+      "known username-password pairs",
+      "leaked credentials"
+    ]
+  },
+  {
+    "id": "T1078",
+    "name": "Valid Accounts",
+    "tactic": "defense_evasion",
+    "keywords": [
+      "valid account",
+      "legitimate credentials",
+      "successful login",
+      "authorized user",
+      "accepted password",
+      "no failed attempts"
+    ]
+  },
+  {
+    "id": "T1021.004",
+    "name": "Remote Services: SSH",
+    "tactic": "lateral_movement",
+    "keywords": [
+      "lateral movement",
+      "remote ssh session",
+      "successful ssh login",
+      "pivot",
+      "internal host",
+      "remote service"
+    ]
+  },
+  {
+    "id": "T1556",
+    "name": "Modify Authentication Process",
+    "tactic": "credential_access",
+    "keywords": [
+      "pam",
+      "authentication process",
+      "modify auth",
+      "bypass authentication",
+      "malicious module",
+      "pam_unix"
+    ]
+  },
+  {
+    "id": "T1098.004",
+    "name": "Account Manipulation: SSH Authorized Keys",
+    "tactic": "persistence",
+    "keywords": [
+      "authorized_keys",
+      "add ssh key",
+      "account manipulation",
+      "ssh key persistence",
+      "modify account"
+    ]
+  },
+  {
+    "id": "T1053.003",
+    "name": "Scheduled Task/Job: Cron",
+    "tactic": "persistence",
+    "keywords": [
+      "cron",
+      "crontab",
+      "cron.d",
+      "scheduled job",
+      "cron job",
+      "/etc/cron",
+      "spool cron",
+      "persistence via cron"
+    ]
+  },
+  {
+    "id": "T1136.001",
+    "name": "Create Account: Local Account",
+    "tactic": "persistence",
+    "keywords": [
+      "create account",
+      "local account",
+      "useradd",
+      "new user",
+      "/etc/passwd",
+      "add user",
+      "adduser",
+      "account creation"
+    ]
+  },
+  {
+    "id": "T1059.004",
+    "name": "Command and Scripting Interpreter: Unix Shell",
+    "tactic": "execution",
+    "keywords": [
+      "unix shell",
+      "bash",
+      "sh",
+      "command line",
+      "shell execution",
+      "base64 -d",
+      "obfuscated command",
+      "decode",
+      "pipe to shell",
+      "interpreter",
+      "execve",
+      "command and scripting"
+    ]
+  },
+  {
+    "id": "T1070.003",
+    "name": "Indicator Removal: Clear Command History",
+    "tactic": "defense_evasion",
+    "keywords": [
+      "clear history",
+      "bash history",
+      ".bash_history",
+      "history -c",
+      "indicator removal",
+      "anti-forensics",
+      "log clearing",
+      "rm history"
+    ]
+  },
+  {
+    "id": "T1548.001",
+    "name": "Abuse Elevation Control Mechanism: Setuid and Setgid",
+    "tactic": "privilege_escalation",
+    "keywords": [
+      "setuid",
+      "setgid",
+      "suid",
+      "sgid",
+      "perm -4000",
+      "chmod u+s",
+      "privilege escalation",
+      "elevation",
+      "find setuid binaries"
+    ]
+  },
+  {
+    "id": "T1003.008",
+    "name": "OS Credential Dumping: /etc/passwd and /etc/shadow",
+    "tactic": "credential_access",
+    "keywords": [
+      "credential dumping",
+      "/etc/passwd",
+      "/etc/shadow",
+      "cat /etc/passwd",
+      "password file",
+      "account enumeration",
+      "os credential",
+      "shadow"
+    ]
+  },
+  {
+    "id": "T1087.002",
+    "name": "Account Discovery: Domain Account",
+    "tactic": "discovery",
+    "keywords": [
+      "account discovery",
+      "domain account",
+      "net user /domain",
+      "net group /domain",
+      "enumerate accounts",
+      "domain accounts",
+      "account enumeration",
+      "net.exe",
+      "active directory recon",
+      "net group",
+      "domain admins",
+      "net user"
+    ]
+  },
+  {
+    "id": "T1136.002",
+    "name": "Create Account: Domain Account",
+    "tactic": "persistence",
+    "keywords": [
+      "create account",
+      "domain account",
+      "new-aduser",
+      "net user /add /domain",
+      "new domain user",
+      "domain controller",
+      "account creation",
+      "active directory",
+      "add user",
+      "samaccountname",
+      "4720"
+    ]
+  },
+  {
+    "id": "T1098",
+    "name": "Account Manipulation",
+    "tactic": "persistence",
+    "keywords": [
+      "account manipulation",
+      "domain admins",
+      "add member",
+      "add-adgroupmember",
+      "group membership",
+      "privileged group",
+      "security group",
+      "4728",
+      "member added",
+      "active directory",
+      "domain controller",
+      "admins du domaine"
+    ]
+  },
+  {
+    "id": "T1087.001",
+    "name": "Account Discovery: Local Account",
+    "tactic": "discovery",
+    "keywords": [
+      "net user",
+      "local account",
+      "account discovery",
+      "enumerate accounts",
+      "net1 user",
+      "windows",
+      "domain controller",
+      "active directory",
+      "4688",
+      "command line",
+      "process creation"
+    ]
+  },
+  {
+    "id": "T1018",
+    "name": "Remote System Discovery",
+    "tactic": "discovery",
+    "keywords": [
+      "remote system discovery",
+      "net view",
+      "domain computers",
+      "host enumeration",
+      "nltest /dclist",
+      "windows",
+      "domain controller",
+      "active directory",
+      "4688",
+      "command line",
+      "process creation"
+    ]
+  },
+  {
+    "id": "T1482",
+    "name": "Domain Trust Discovery",
+    "tactic": "discovery",
+    "keywords": [
+      "domain trust discovery",
+      "nltest /domain_trusts",
+      "trust enumeration",
+      "trusted domains",
+      "windows",
+      "domain controller",
+      "active directory",
+      "4688",
+      "command line",
+      "process creation"
+    ]
+  },
+  {
+    "id": "T1016",
+    "name": "System Network Configuration Discovery",
+    "tactic": "discovery",
+    "keywords": [
+      "network configuration discovery",
+      "ipconfig /all",
+      "network config",
+      "ipconfig",
+      "windows",
+      "domain controller",
+      "active directory",
+      "4688",
+      "command line",
+      "process creation"
+    ]
+  },
+  {
+    "id": "T1007",
+    "name": "System Service Discovery",
+    "tactic": "discovery",
+    "keywords": [
+      "service discovery",
+      "tasklist /svc",
+      "service enumeration",
+      "tasklist",
+      "sc query",
+      "windows",
+      "domain controller",
+      "active directory",
+      "4688",
+      "command line",
+      "process creation"
+    ]
+  },
+  {
+    "id": "T1049",
+    "name": "System Network Connections Discovery",
+    "tactic": "discovery",
+    "keywords": [
+      "network connections discovery",
+      "netstat",
+      "netstat -ano",
+      "active connections",
+      "windows",
+      "domain controller",
+      "active directory",
+      "4688",
+      "command line",
+      "process creation"
+    ]
+  },
+  {
+    "id": "T1069.002",
+    "name": "Permission Groups Discovery: Domain Groups",
+    "tactic": "discovery",
+    "keywords": [
+      "permission groups discovery",
+      "net localgroup",
+      "group enumeration",
+      "localgroup",
+      "domain groups",
+      "windows",
+      "domain controller",
+      "active directory",
+      "4688",
+      "command line",
+      "process creation"
+    ]
+  },
+  {
+    "id": "T1558.003",
+    "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+    "tactic": "credential_access",
+    "keywords": [
+      "kerberoasting",
+      "kerberos",
+      "service ticket",
+      "tgs",
+      "4769",
+      "rc4",
+      "spn",
+      "ticketEncryptionType",
+      "0x17",
+      "KerberosRequestorSecurityToken",
+      "windows",
+      "domain controller",
+      "active directory"
+    ]
+  },
+  {
+    "id": "T1003.006",
+    "name": "OS Credential Dumping: DCSync",
+    "tactic": "credential_access",
+    "keywords": [
+      "dcsync",
+      "replication",
+      "directory replication",
+      "4662",
+      "drsuapi",
+      "ds-replication",
+      "credential dumping",
+      "domain controller",
+      "windows",
+      "domain controller",
+      "active directory"
+    ]
+  },
+  {
+    "id": "T1558.004",
+    "name": "Steal or Forge Kerberos Tickets: AS-REP Roasting",
+    "tactic": "credential_access",
+    "keywords": [
+      "as-rep roasting",
+      "asrep",
+      "pre-authentication",
+      "preauth",
+      "4768",
+      "DONT_REQ_PREAUTH",
+      "kerberos",
+      "tgt requested",
+      "no pre-auth",
+      "windows",
+      "domain controller",
+      "active directory"
+    ]
+  },
+  {
+    "id": "T1543.003",
+    "name": "Create or Modify System Process: Windows Service",
+    "tactic": "persistence",
+    "keywords": [
+      "windows service",
+      "service installed",
+      "sc create",
+      "new-service",
+      "7045",
+      "service creation",
+      "psexec",
+      "binpath",
+      "create service",
+      "windows service created",
+      "lateral movement service",
+      "domain controller"
+    ]
+  },
+  {
+    "id": "T1047",
+    "name": "Windows Management Instrumentation",
+    "tactic": "execution",
+    "keywords": [
+      "wmi",
+      "windows management instrumentation",
+      "wmic",
+      "process call create",
+      "wmiprvse",
+      "invoke-wmimethod",
+      "remote execution",
+      "lateral movement wmi",
+      "4688",
+      "domain controller"
+    ]
+  },
+  {
+    "id": "T1053.005",
+    "name": "Scheduled Task/Job: Scheduled Task",
+    "tactic": "persistence",
+    "keywords": [
+      "scheduled task",
+      "schtasks",
+      "schtasks /create",
+      "4698",
+      "task scheduler",
+      "persistence task",
+      "windows",
+      "domain controller",
+      "create task",
+      "4688"
+    ]
+  },
+  {
+    "id": "T1218.011",
+    "name": "System Binary Proxy Execution: Rundll32",
+    "tactic": "defense_evasion",
+    "keywords": [
+      "rundll32",
+      "lolbin",
+      "signed binary proxy",
+      "proxy execution",
+      "pcwutl",
+      "launchapplication",
+      "defense evasion",
+      "application allowlist bypass",
+      "4688",
+      "windows"
+    ]
+  },
+  {
+    "id": "T1140",
+    "name": "Deobfuscate/Decode Files or Information",
+    "tactic": "defense_evasion",
+    "keywords": [
+      "deobfuscate",
+      "decode",
+      "certutil",
+      "certutil -decode",
+      "base64 decode",
+      "lolbin",
+      "defense evasion",
+      "obfuscation",
+      "4688",
+      "windows"
+    ]
+  },
+  {
+    "id": "T1112",
+    "name": "Modify Registry",
+    "tactic": "defense_evasion",
+    "keywords": [
+      "registry",
+      "modify registry",
+      "reg add",
+      "reg.exe",
+      "regedit",
+      "defense evasion",
+      "persistence",
+      "4688",
+      "windows"
+    ]
+  },
+  {
+    "id": "T1552.001",
+    "name": "Unsecured Credentials: Credentials In Files",
+    "tactic": "credential_access",
+    "keywords": [
+      "unsecured credentials",
+      "credentials in files",
+      "findstr",
+      "password search",
+      "plaintext password",
+      "credential access",
+      "lolbin",
+      "4688",
+      "windows"
+    ]
+  },
+  {
+    "id": "T1518.001",
+    "name": "Software Discovery: Security Software Discovery",
+    "tactic": "discovery",
+    "keywords": [
+      "security software discovery",
+      "antivirus discovery",
+      "wmic",
+      "securitycenter2",
+      "antivirusproduct",
+      "edr discovery",
+      "discovery",
+      "4688",
+      "windows"
+    ]
+  },
+  {
+    "id": "T1218.010",
+    "name": "System Binary Proxy Execution: Regsvr32",
+    "tactic": "defense_evasion",
+    "keywords": [
+      "regsvr32",
+      "squiblydoo",
+      "scrobj.dll",
+      "scriptlet",
+      "signed binary proxy",
+      "lolbin",
+      "defense evasion",
+      "4688",
+      "windows"
+    ]
+  },
+  {
+    "id": "T1201",
+    "name": "Password Policy Discovery",
+    "tactic": "discovery",
+    "keywords": [
+      "password policy discovery",
+      "net accounts",
+      "lockout threshold",
+      "password policy",
+      "discovery",
+      "spray reconnaissance",
+      "4688",
+      "windows"
+    ]
+  },
+  {
+    "id": "T1547.001",
+    "name": "Boot or Logon Autostart Execution: Registry Run Keys",
+    "tactic": "persistence",
+    "keywords": [
+      "registry run key",
+      "run key persistence",
+      "runonce",
+      "autostart",
+      "reg add run",
+      "persistence",
+      "4688",
+      "windows"
+    ]
+  }
+]

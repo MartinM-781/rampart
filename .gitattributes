@@ -1,0 +1,14 @@
+# Normalize line endings: LF in the repo, auto on checkout.
+* text=auto eol=lf
+
+# Windows-only shell/batch stay CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary / generated — never diffed or normalized
+*.png binary
+*.jpg binary
+*.ico binary
+*.xlsx binary
+package-lock.json linguist-generated=true
