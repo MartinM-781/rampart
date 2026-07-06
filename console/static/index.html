@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAMPART — Console de défendabilité</title>
+  <!-- MVP: React via CDN (pas d'étape de build). Une vraie chaîne Vite viendra plus tard. -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root { --bg:#0f1419; --card:#1a212b; --line:#2b3440; --fg:#e6edf3; --muted:#9aa7b4; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 22px; } h2 { font-size: 16px; margin-top: 28px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+    button { background:#2563eb; color:#fff; border:0; border-radius:8px; padding:10px 18px; font-size:15px; cursor:pointer; }
+    button.secondary { background:#374151; } button:disabled { opacity:.5; cursor:wait; }
+    .banner { padding:12px 16px; border-radius:8px; font-weight:600; margin:16px 0; }
+    .banner.real { background:#06351f; color:#3ee07f; border:1px solid #0a5c37; }
+    .banner.sim { background:#3a2c06; color:#f0c64a; border:1px solid #6b5210; }
+    .banner.representative { background:#0a2540; color:#5aa9ff; border:1px solid #14457a; }
+    .banner.unknown { background:#2b3440; color:#9aa7b4; }
+    .kpi { display:flex; gap:16px; flex-wrap:wrap; margin:12px 0; }
+    .kpi div { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+    .kpi b { font-size:24px; display:block; }
+    table { width:100%; border-collapse:collapse; margin-top:8px; font-size:14px; }
+    th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-weight:600; }
+    .p1{color:#ff6b6b;font-weight:700} .p2{color:#f0c64a;font-weight:700} .p3{color:#3ee07f;font-weight:700}
+    .muted { color:var(--muted); } code{ background:#0b1117; padding:1px 5px; border-radius:4px; }
+    .bar { height:8px; background:#0b1117; border-radius:4px; overflow:hidden; }
+    .bar > span { display:block; height:100%; background:#3ee07f; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+    const BANNER = {
+      "real-measured": ["real", "🟢 DONNÉES RÉELLES — mesurées end-to-end sur le SIEM live."],
+      "sim": ["sim", "🟠 SIMULATION — run hors-ligne (SIEM simulé). PAS une couverture réelle."],
+      "representative": ["representative", "🔵 EXEMPLE REPRÉSENTATIF — cartes illustratives (forme/échelle). PAS une mesure."],
+      "unknown": ["unknown", "⚪ Source de données inconnue."],
+    };
+    const pct = x => (Math.round((x||0)*1000)/10) + "%";
+
+    function Report({ r }) {
+      if (!r) return null;
+      const s = r.summary, d = r.posture_delta;
+      const [bclass, btext] = BANNER[r.data_source] || BANNER.unknown;
+      return (
+        <div>
+          <div className={"banner " + bclass}>{btext}</div>
+          <div className="muted">Tenant <code>{r.tenant}</code> · SIEM <code>{r.siem}</code></div>
+          <h2>Posture</h2>
+          <div className="kpi">
+            <div><b>{pct(s.proven_coverage_pct)}</b>couverture prouvée<br/><span className="muted">{s.proven}/{s.total} TTP</span></div>
+            <div><b>{s.under_radar}</b>sous le radar</div>
+            <div><b>{s.closed}</b>gaps refermés</div>
+            <div><b>{s.seen}/{s.partial}/{s.missed}</b>vu / partiel / raté</div>
+          </div>
+          <div className="bar"><span style={{width: pct(s.proven_coverage_pct)}}></span></div>
+          {d && <p className="muted">Évolution : couverture {d.proven_pct_change>=0?"+":""}{d.proven_pct_change} ·
+            nouveaux prouvés {(d.newly_proven||[]).join(", ")||"—"} · régressions {(d.regressed_under_radar||[]).join(", ")||"—"}</p>}
+
+          <h2>Heatmap de couverture <i>prouvée</i> (par tactique)</h2>
+          <table><thead><tr><th>Tactique</th><th>Prouvé</th><th>Gap</th><th>Total</th><th>Couverture</th></tr></thead>
+            <tbody>{r.heatmap.map(h => <tr key={h.tactic}><td>{h.tactic}</td><td>{h.proven}</td><td>{h.gap}</td><td>{h.total}</td><td>{pct(h.proven_pct)}</td></tr>)}</tbody></table>
+
+          <h2>Chemins d'attaque sous le radar</h2>
+          {r.under_radar.length === 0 ? <p className="muted">Aucun sur le périmètre testé.</p> :
+            <ul>{r.under_radar.map(u => <li key={u.technique_id}><code>{u.technique_id}</code> {u.name} — <b>{u.initial_verdict}</b> · <span className="muted">{u.reason}</span></li>)}</ul>}
+
+          <h2>Remédiation priorisée</h2>
+          {r.remediations.length === 0 ? <p className="muted">Rien à remédier.</p> :
+          <table><thead><tr><th>Prio</th><th>TTP</th><th>Type</th><th>Action</th><th>Statut</th></tr></thead>
+            <tbody>{r.remediations.map((x,i) => <tr key={i}><td className={x.priority.toLowerCase()}>{x.priority}</td><td><code>{x.technique_id}</code></td><td>{x.kind}</td><td>{x.action}</td><td>{x.status}</td></tr>)}</tbody></table>}
+
+          <h2>Détail par TTP</h2>
+          <table><thead><tr><th>TTP</th><th>Initial</th><th>Gap</th><th>Re-test</th><th>Refermé</th><th>Prouvé</th></tr></thead>
+            <tbody>{r.cards.map(c => <tr key={c.technique_id+c.initial_verdict}><td><code>{c.technique_id}</code> {c.technique}</td>
+              <td>{c.initial_verdict}</td><td>{c.gap?c.gap.kind:"—"}</td><td>{c.retest_verdict||"—"}</td>
+              <td>{c.closed?"oui":"—"}</td><td>{c.proven_detected?"oui":"non"}</td></tr>)}</tbody></table>
+        </div>
+      );
+    }
+
+    function App() {
+      const [report, setReport] = useState(null);
+      const [busy, setBusy] = useState(false);
+      const [err, setErr] = useState(null);
+      const call = async (method, url) => {
+        setBusy(true); setErr(null);
+        try {
+          const res = await fetch(url, { method });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          setReport(await res.json());
+        } catch (e) { setErr(String(e)); } finally { setBusy(false); }
+      };
+      return (
+        <div className="wrap">
+          <h1>RAMPART — Console de défendabilité</h1>
+          <div style={{display:"flex", gap:"12px"}}>
+            <button disabled={busy} onClick={() => call("POST", "/validate")}>
+              {busy ? "Validation…" : "▶ Valider"}</button>
+            <button className="secondary" disabled={busy} onClick={() => call("GET", "/report/sample")}>
+              Voir un exemple d'échelle (représentatif)</button>
+          </div>
+          {err && <p style={{color:"#ff6b6b"}}>Erreur : {err}</p>}
+          <Report r={report} />
+          {!report && !err && <p className="muted" style={{marginTop:20}}>
+            Clique « Valider » pour lancer une validation (simulation hors-ligne), ou affiche un exemple représentatif d'échelle.</p>}
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!--
+  Config C — high threshold (the rule exists but is tuned too high).
+  The SSH brute-force correlation only escalates at >= 20 failures from the same
+  source within 120s. A realistic short burst (5-10 attempts) stays under the bar,
+  so the attack passes: this is a HIGH_THRESHOLD gap (not an absent rule).
+  Expected RAMPART verdict on T1110.001 (initial): not SEEN -> gap=high_threshold
+  -> generate a rule with a sane threshold -> re-test SEEN.
+-->
+<group name="local,syslog,sshd,">
+  <rule id="100300" level="10" frequency="20" timeframe="120">
+    <if_matched_sid>5716</if_matched_sid>
+    <same_source_ip />
+    <description>SSH brute force: >= 20 authentication failures from same source [config C high threshold]</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+</group>

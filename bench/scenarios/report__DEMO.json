@@ -1,0 +1,929 @@
+[
+  {
+    "tenant": "tenant__DEMO",
+    "siem": "config_A_baseline",
+    "generated_at": 0.0,
+    "data_source": "unknown",
+    "summary": {
+      "seen": 1,
+      "partial": 0,
+      "missed": 0,
+      "closed": 0,
+      "under_radar": 0,
+      "proven": 1,
+      "total": 1,
+      "proven_coverage_pct": 1.0
+    },
+    "cards": [
+      {
+        "technique_id": "T1110.001",
+        "technique": "Brute Force: Password Guessing (SSH)",
+        "tactic": "credential_access",
+        "initial_verdict": "seen",
+        "retest_verdict": null,
+        "closed": false,
+        "proven_detected": true,
+        "under_radar": false,
+        "remediation_status": "none",
+        "deploy_ok": null,
+        "telemetry_remediation": null,
+        "gap": null,
+        "generated_rule": null,
+        "trace": [
+          {
+            "step": "classify",
+            "_meta": {
+              "source": "llm"
+            },
+            "label": "T1110.001",
+            "confidence": 0.9,
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "normalize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "platform": "linux",
+            "attack_type": "credential_access"
+          },
+          {
+            "step": "resolve_helper",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "helper": "linux.credential_access.ssh_password_guessing"
+          },
+          {
+            "step": "generate_params",
+            "_meta": {
+              "source": "llm"
+            },
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "anti_hallucination",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "ok": true
+          },
+          {
+            "step": "scope_authorize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "host": "lab-ssh-01",
+            "action": "credential_access",
+            "attempts": 5
+          },
+          {
+            "step": "execute",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "initial",
+            "host": "lab-ssh-01",
+            "framework": "atomic_red_team__sim",
+            "attempts": 5,
+            "artifact_confirmed_present": null
+          },
+          {
+            "step": "measure",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "initial",
+            "verdict": "seen",
+            "reason": "correlation alert fired for the technique"
+          }
+        ]
+      }
+    ],
+    "under_radar": [],
+    "heatmap": [
+      {
+        "tactic": "credential_access",
+        "proven": 1,
+        "gap": 0,
+        "total": 1,
+        "proven_pct": 1.0
+      }
+    ],
+    "remediations": [],
+    "posture": {
+      "generated_at": 0.0,
+      "totals": {
+        "seen": 1,
+        "partial": 0,
+        "missed": 0,
+        "closed": 0,
+        "under_radar": 0,
+        "proven": 1,
+        "total": 1,
+        "proven_coverage_pct": 1.0
+      },
+      "proven_coverage_pct": 1.0,
+      "data_source": "unknown",
+      "proven_ids": [
+        "T1110.001"
+      ],
+      "under_radar_ids": []
+    },
+    "posture_delta": null,
+    "trace": [
+      {
+        "step": "report_aggregate",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "ttps": 1,
+        "proven": 1,
+        "under_radar": 0
+      },
+      {
+        "step": "coverage_classify",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "tactics": 1
+      },
+      {
+        "step": "remediation_prioritize",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "items": 0
+      },
+      {
+        "step": "posture_snapshot",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "proven_coverage_pct": 1.0
+      }
+    ]
+  },
+  {
+    "tenant": "tenant__DEMO",
+    "siem": "config_B_missing_rule",
+    "generated_at": 0.0,
+    "data_source": "unknown",
+    "summary": {
+      "seen": 0,
+      "partial": 0,
+      "missed": 1,
+      "closed": 1,
+      "under_radar": 0,
+      "proven": 1,
+      "total": 1,
+      "proven_coverage_pct": 1.0
+    },
+    "cards": [
+      {
+        "technique_id": "T1110.001",
+        "technique": "Brute Force: Password Guessing (SSH)",
+        "tactic": "credential_access",
+        "initial_verdict": "missed",
+        "retest_verdict": "seen",
+        "closed": true,
+        "proven_detected": true,
+        "under_radar": false,
+        "remediation_status": "deployed",
+        "deploy_ok": true,
+        "telemetry_remediation": null,
+        "gap": {
+          "kind": "absent_rule",
+          "explanation": "Aucune règle de détection ne couvre cette technique : le SIEM n'a rien à corréler, donc l'attaque passe sans alerte."
+        },
+        "generated_rule": "<group name=\"rampart,sshd_auth,attack.t1110.001,\">\n  <rule id=\"100100\" level=\"12\" frequency=\"5\" timeframe=\"120\">\n    <if_matched_sid>5716</if_matched_sid>\n    <same_source_ip />\n    <description>RAMPART T1110.001: Brute Force: Password Guessing (SSH)</description>\n    <mitre><id>T1110.001</id></mitre>\n  </rule>\n</group>\n",
+        "trace": [
+          {
+            "step": "classify",
+            "_meta": {
+              "source": "llm"
+            },
+            "label": "T1110.001",
+            "confidence": 0.9,
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "normalize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "platform": "linux",
+            "attack_type": "credential_access"
+          },
+          {
+            "step": "resolve_helper",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "helper": "linux.credential_access.ssh_password_guessing"
+          },
+          {
+            "step": "generate_params",
+            "_meta": {
+              "source": "llm"
+            },
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "anti_hallucination",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "ok": true
+          },
+          {
+            "step": "scope_authorize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "host": "lab-ssh-01",
+            "action": "credential_access",
+            "attempts": 5
+          },
+          {
+            "step": "execute",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "initial",
+            "host": "lab-ssh-01",
+            "framework": "atomic_red_team__sim",
+            "attempts": 5,
+            "artifact_confirmed_present": null
+          },
+          {
+            "step": "measure",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "initial",
+            "verdict": "missed",
+            "reason": "no alert for the technique"
+          },
+          {
+            "step": "gap_evidence",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "matching_rules": 0,
+            "observed_events": 5,
+            "threshold": null,
+            "schema_mismatch": false,
+            "host_event_count": 0
+          },
+          {
+            "step": "gap_classify",
+            "_meta": {
+              "source": "llm"
+            },
+            "kind": "absent_rule",
+            "corroborated": true,
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "generate_rule",
+            "_meta": {
+              "source": "llm"
+            },
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "rule_validate",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "ok": true,
+            "mechanism": "correlation",
+            "field": "src_ip",
+            "client_field": "srcip"
+          },
+          {
+            "step": "deploy_rule",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "ok": true,
+            "detail": "deployed correlation grouped by srcip"
+          },
+          {
+            "step": "scope_authorize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "host": "lab-ssh-01",
+            "action": "credential_access",
+            "attempts": 5
+          },
+          {
+            "step": "execute",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "retest",
+            "host": "lab-ssh-01",
+            "framework": "atomic_red_team__sim",
+            "attempts": 5,
+            "artifact_confirmed_present": null
+          },
+          {
+            "step": "measure",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "retest",
+            "verdict": "seen",
+            "reason": "correlation alert fired for the technique"
+          }
+        ]
+      }
+    ],
+    "under_radar": [],
+    "heatmap": [
+      {
+        "tactic": "credential_access",
+        "proven": 1,
+        "gap": 0,
+        "total": 1,
+        "proven_pct": 1.0
+      }
+    ],
+    "remediations": [
+      {
+        "technique_id": "T1110.001",
+        "name": "Brute Force: Password Guessing (SSH)",
+        "priority": "P3",
+        "kind": "detection_rule",
+        "action": "Règle générée et déployée (re-test SEEN) — maintenir et surveiller la non-régression.",
+        "rule_native": "<group name=\"rampart,sshd_auth,attack.t1110.001,\">\n  <rule id=\"100100\" level=\"12\" frequency=\"5\" timeframe=\"120\">\n    <if_matched_sid>5716</if_matched_sid>\n    <same_source_ip />\n    <description>RAMPART T1110.001: Brute Force: Password Guessing (SSH)</description>\n    <mitre><id>T1110.001</id></mitre>\n  </rule>\n</group>\n",
+        "status": "refermé",
+        "authored_by": "IA",
+        "audit_gate": "closed-loop LAB — règle IA auto-déployée puis re-testée (preuve)."
+      }
+    ],
+    "posture": {
+      "generated_at": 0.0,
+      "totals": {
+        "seen": 0,
+        "partial": 0,
+        "missed": 1,
+        "closed": 1,
+        "under_radar": 0,
+        "proven": 1,
+        "total": 1,
+        "proven_coverage_pct": 1.0
+      },
+      "proven_coverage_pct": 1.0,
+      "data_source": "unknown",
+      "proven_ids": [
+        "T1110.001"
+      ],
+      "under_radar_ids": []
+    },
+    "posture_delta": null,
+    "trace": [
+      {
+        "step": "report_aggregate",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "ttps": 1,
+        "proven": 1,
+        "under_radar": 0
+      },
+      {
+        "step": "coverage_classify",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "tactics": 1
+      },
+      {
+        "step": "remediation_prioritize",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "items": 1
+      },
+      {
+        "step": "posture_snapshot",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "proven_coverage_pct": 1.0
+      }
+    ]
+  },
+  {
+    "tenant": "tenant__DEMO",
+    "siem": "config_C_high_threshold",
+    "generated_at": 0.0,
+    "data_source": "unknown",
+    "summary": {
+      "seen": 0,
+      "partial": 1,
+      "missed": 0,
+      "closed": 1,
+      "under_radar": 0,
+      "proven": 1,
+      "total": 1,
+      "proven_coverage_pct": 1.0
+    },
+    "cards": [
+      {
+        "technique_id": "T1110.001",
+        "technique": "Brute Force: Password Guessing (SSH)",
+        "tactic": "credential_access",
+        "initial_verdict": "partial",
+        "retest_verdict": "seen",
+        "closed": true,
+        "proven_detected": true,
+        "under_radar": false,
+        "remediation_status": "deployed",
+        "deploy_ok": true,
+        "telemetry_remediation": null,
+        "gap": {
+          "kind": "high_threshold",
+          "explanation": "La règle existe mais son seuil (20 évènements) est au-dessus de l'activité observée (5) : une attaque low-and-slow reste sous le radar."
+        },
+        "generated_rule": "<group name=\"rampart,sshd_auth,attack.t1110.001,\">\n  <rule id=\"100100\" level=\"12\" frequency=\"5\" timeframe=\"120\">\n    <if_matched_sid>5716</if_matched_sid>\n    <same_source_ip />\n    <description>RAMPART T1110.001: Brute Force: Password Guessing (SSH)</description>\n    <mitre><id>T1110.001</id></mitre>\n  </rule>\n</group>\n",
+        "trace": [
+          {
+            "step": "classify",
+            "_meta": {
+              "source": "llm"
+            },
+            "label": "T1110.001",
+            "confidence": 0.9,
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "normalize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "platform": "linux",
+            "attack_type": "credential_access"
+          },
+          {
+            "step": "resolve_helper",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "helper": "linux.credential_access.ssh_password_guessing"
+          },
+          {
+            "step": "generate_params",
+            "_meta": {
+              "source": "llm"
+            },
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "anti_hallucination",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "ok": true
+          },
+          {
+            "step": "scope_authorize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "host": "lab-ssh-01",
+            "action": "credential_access",
+            "attempts": 5
+          },
+          {
+            "step": "execute",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "initial",
+            "host": "lab-ssh-01",
+            "framework": "atomic_red_team__sim",
+            "attempts": 5,
+            "artifact_confirmed_present": null
+          },
+          {
+            "step": "measure",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "initial",
+            "verdict": "partial",
+            "reason": "only low-level events logged, no correlation"
+          },
+          {
+            "step": "gap_evidence",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "matching_rules": 1,
+            "observed_events": 5,
+            "threshold": 20,
+            "schema_mismatch": false,
+            "host_event_count": 1
+          },
+          {
+            "step": "gap_classify",
+            "_meta": {
+              "source": "llm"
+            },
+            "kind": "high_threshold",
+            "corroborated": true,
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "generate_rule",
+            "_meta": {
+              "source": "llm"
+            },
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "rule_validate",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "ok": true,
+            "mechanism": "correlation",
+            "field": "src_ip",
+            "client_field": "srcip"
+          },
+          {
+            "step": "deploy_rule",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "ok": true,
+            "detail": "deployed correlation grouped by srcip"
+          },
+          {
+            "step": "scope_authorize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "host": "lab-ssh-01",
+            "action": "credential_access",
+            "attempts": 5
+          },
+          {
+            "step": "execute",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "retest",
+            "host": "lab-ssh-01",
+            "framework": "atomic_red_team__sim",
+            "attempts": 5,
+            "artifact_confirmed_present": null
+          },
+          {
+            "step": "measure",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "retest",
+            "verdict": "seen",
+            "reason": "correlation alert fired for the technique"
+          }
+        ]
+      }
+    ],
+    "under_radar": [],
+    "heatmap": [
+      {
+        "tactic": "credential_access",
+        "proven": 1,
+        "gap": 0,
+        "total": 1,
+        "proven_pct": 1.0
+      }
+    ],
+    "remediations": [
+      {
+        "technique_id": "T1110.001",
+        "name": "Brute Force: Password Guessing (SSH)",
+        "priority": "P3",
+        "kind": "detection_rule",
+        "action": "Règle générée et déployée (re-test SEEN) — maintenir et surveiller la non-régression.",
+        "rule_native": "<group name=\"rampart,sshd_auth,attack.t1110.001,\">\n  <rule id=\"100100\" level=\"12\" frequency=\"5\" timeframe=\"120\">\n    <if_matched_sid>5716</if_matched_sid>\n    <same_source_ip />\n    <description>RAMPART T1110.001: Brute Force: Password Guessing (SSH)</description>\n    <mitre><id>T1110.001</id></mitre>\n  </rule>\n</group>\n",
+        "status": "refermé",
+        "authored_by": "IA",
+        "audit_gate": "closed-loop LAB — règle IA auto-déployée puis re-testée (preuve)."
+      }
+    ],
+    "posture": {
+      "generated_at": 0.0,
+      "totals": {
+        "seen": 0,
+        "partial": 1,
+        "missed": 0,
+        "closed": 1,
+        "under_radar": 0,
+        "proven": 1,
+        "total": 1,
+        "proven_coverage_pct": 1.0
+      },
+      "proven_coverage_pct": 1.0,
+      "data_source": "unknown",
+      "proven_ids": [
+        "T1110.001"
+      ],
+      "under_radar_ids": []
+    },
+    "posture_delta": null,
+    "trace": [
+      {
+        "step": "report_aggregate",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "ttps": 1,
+        "proven": 1,
+        "under_radar": 0
+      },
+      {
+        "step": "coverage_classify",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "tactics": 1
+      },
+      {
+        "step": "remediation_prioritize",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "items": 1
+      },
+      {
+        "step": "posture_snapshot",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "proven_coverage_pct": 1.0
+      }
+    ]
+  },
+  {
+    "tenant": "tenant__DEMO",
+    "siem": "config_D_custom_schema",
+    "generated_at": 0.0,
+    "data_source": "unknown",
+    "summary": {
+      "seen": 0,
+      "partial": 0,
+      "missed": 1,
+      "closed": 1,
+      "under_radar": 0,
+      "proven": 1,
+      "total": 1,
+      "proven_coverage_pct": 1.0
+    },
+    "cards": [
+      {
+        "technique_id": "T1110.001",
+        "technique": "Brute Force: Password Guessing (SSH)",
+        "tactic": "credential_access",
+        "initial_verdict": "missed",
+        "retest_verdict": "seen",
+        "closed": true,
+        "proven_detected": true,
+        "under_radar": false,
+        "remediation_status": "deployed",
+        "deploy_ok": true,
+        "telemetry_remediation": null,
+        "gap": {
+          "kind": "schema_mismatch",
+          "explanation": "Une règle existe mais elle s'appuie sur un champ que le decoder n'émet pas avec ce schéma de logs : la corrélation ne s'amorce jamais."
+        },
+        "generated_rule": "<group name=\"rampart,ssh_auth,attack.t1110.001,\">\n  <rule id=\"100100\" level=\"5\">\n    <program_name>ssh-authd</program_name>\n    <match>authentication failure</match>\n    <description>RAMPART: ssh authentication failure (base)</description>\n  </rule>\n  <rule id=\"100101\" level=\"12\" frequency=\"5\" timeframe=\"120\">\n    <if_matched_sid>100100</if_matched_sid>\n    <same_field>source_address</same_field>\n    <description>RAMPART T1110.001: Brute Force: Password Guessing (SSH)</description>\n    <mitre><id>T1110.001</id></mitre>\n  </rule>\n</group>\n",
+        "trace": [
+          {
+            "step": "classify",
+            "_meta": {
+              "source": "llm"
+            },
+            "label": "T1110.001",
+            "confidence": 0.9,
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "normalize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "platform": "linux",
+            "attack_type": "credential_access"
+          },
+          {
+            "step": "resolve_helper",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "helper": "linux.credential_access.ssh_password_guessing"
+          },
+          {
+            "step": "generate_params",
+            "_meta": {
+              "source": "llm"
+            },
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "anti_hallucination",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "ok": true
+          },
+          {
+            "step": "scope_authorize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "host": "lab-ssh-01",
+            "action": "credential_access",
+            "attempts": 5
+          },
+          {
+            "step": "execute",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "initial",
+            "host": "lab-ssh-01",
+            "framework": "atomic_red_team__sim",
+            "attempts": 5,
+            "artifact_confirmed_present": null
+          },
+          {
+            "step": "measure",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "initial",
+            "verdict": "missed",
+            "reason": "no alert for the technique"
+          },
+          {
+            "step": "gap_evidence",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "matching_rules": 1,
+            "observed_events": 5,
+            "threshold": 5,
+            "schema_mismatch": true,
+            "host_event_count": 0
+          },
+          {
+            "step": "gap_classify",
+            "_meta": {
+              "source": "llm"
+            },
+            "kind": "schema_mismatch",
+            "corroborated": true,
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "generate_rule",
+            "_meta": {
+              "source": "llm"
+            },
+            "provider": "mock-deterministic"
+          },
+          {
+            "step": "rule_validate",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "ok": true,
+            "mechanism": "correlation",
+            "field": "src_ip",
+            "client_field": "source_address"
+          },
+          {
+            "step": "deploy_rule",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "ok": true,
+            "detail": "deployed correlation grouped by source_address"
+          },
+          {
+            "step": "scope_authorize",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "host": "lab-ssh-01",
+            "action": "credential_access",
+            "attempts": 5
+          },
+          {
+            "step": "execute",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "retest",
+            "host": "lab-ssh-01",
+            "framework": "atomic_red_team__sim",
+            "attempts": 5,
+            "artifact_confirmed_present": null
+          },
+          {
+            "step": "measure",
+            "_meta": {
+              "source": "deterministic"
+            },
+            "label": "retest",
+            "verdict": "seen",
+            "reason": "correlation alert fired for the technique"
+          }
+        ]
+      }
+    ],
+    "under_radar": [],
+    "heatmap": [
+      {
+        "tactic": "credential_access",
+        "proven": 1,
+        "gap": 0,
+        "total": 1,
+        "proven_pct": 1.0
+      }
+    ],
+    "remediations": [
+      {
+        "technique_id": "T1110.001",
+        "name": "Brute Force: Password Guessing (SSH)",
+        "priority": "P3",
+        "kind": "detection_rule",
+        "action": "Règle générée et déployée (re-test SEEN) — maintenir et surveiller la non-régression.",
+        "rule_native": "<group name=\"rampart,ssh_auth,attack.t1110.001,\">\n  <rule id=\"100100\" level=\"5\">\n    <program_name>ssh-authd</program_name>\n    <match>authentication failure</match>\n    <description>RAMPART: ssh authentication failure (base)</description>\n  </rule>\n  <rule id=\"100101\" level=\"12\" frequency=\"5\" timeframe=\"120\">\n    <if_matched_sid>100100</if_matched_sid>\n    <same_field>source_address</same_field>\n    <description>RAMPART T1110.001: Brute Force: Password Guessing (SSH)</description>\n    <mitre><id>T1110.001</id></mitre>\n  </rule>\n</group>\n",
+        "status": "refermé",
+        "authored_by": "IA",
+        "audit_gate": "closed-loop LAB — règle IA auto-déployée puis re-testée (preuve)."
+      }
+    ],
+    "posture": {
+      "generated_at": 0.0,
+      "totals": {
+        "seen": 0,
+        "partial": 0,
+        "missed": 1,
+        "closed": 1,
+        "under_radar": 0,
+        "proven": 1,
+        "total": 1,
+        "proven_coverage_pct": 1.0
+      },
+      "proven_coverage_pct": 1.0,
+      "data_source": "unknown",
+      "proven_ids": [
+        "T1110.001"
+      ],
+      "under_radar_ids": []
+    },
+    "posture_delta": null,
+    "trace": [
+      {
+        "step": "report_aggregate",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "ttps": 1,
+        "proven": 1,
+        "under_radar": 0
+      },
+      {
+        "step": "coverage_classify",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "tactics": 1
+      },
+      {
+        "step": "remediation_prioritize",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "items": 1
+      },
+      {
+        "step": "posture_snapshot",
+        "_meta": {
+          "source": "deterministic"
+        },
+        "proven_coverage_pct": 1.0
+      }
+    ]
+  }
+]

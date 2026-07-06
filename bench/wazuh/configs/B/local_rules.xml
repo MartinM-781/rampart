@@ -1,0 +1,15 @@
+<!--
+  Config B — the gap (brute-force correlation silenced).
+  We overwrite the default sshd multi-failure correlation (rule 5712) to level 0
+  so repeated SSH failures never escalate to an alert. The attack passes under
+  the radar — this is the gap RAMPART must DETECT, then close by generating and
+  deploying the missing correlation rule (into WAZUH_RULES_FILENAME), after which
+  the re-test should flip to SEEN.
+  Expected RAMPART verdict on T1110.001 (initial): not SEEN -> gap -> closed.
+-->
+<group name="local,syslog,sshd,">
+  <rule id="5712" level="0" overwrite="yes">
+    <if_matched_sid>5710</if_matched_sid>
+    <description>sshd brute-force correlation intentionally silenced [config B gap]</description>
+  </rule>
+</group>

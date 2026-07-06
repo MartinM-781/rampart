@@ -1,0 +1,98 @@
+# RAMPART lab — Wazuh single-node + a Linux/SSH target enrolled as an agent.
+# Everything is driven by bench/wazuh/.env (copy from .env.example). Switch the
+# active config (A baseline / B gap) with LAB_CONFIG=A|B — it selects which
+# local_rules.xml is mounted into the manager.
+#
+# The manager/indexer/dashboard follow Wazuh's official single-node layout; you
+# must generate certs once (see README). RAMPART-generated rules are deployed by
+# the engine into a SEPARATE file (WAZUH_RULES_FILENAME), never these config files.
+
+name: rampart-lab
+
+services:
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:${WAZUH_VERSION}
+    hostname: wazuh.indexer
+    restart: always
+    environment:
+      - OPENSEARCH_JAVA_OPTS=-Xms${INDEXER_HEAP} -Xmx${INDEXER_HEAP}
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    volumes:
+      - indexer-data:/var/lib/wazuh-indexer
+      # Mount custom opensearch.yml with relative cert paths (Java security policy fix)
+      - ./config/indexer/opensearch.yml:/usr/share/wazuh-indexer/opensearch.yml
+      # Certs under /usr/share/wazuh-indexer/certs/ — allowed by the JVM security policy
+      - ./config/certs/indexer.pem:/usr/share/wazuh-indexer/certs/indexer.pem
+      - ./config/certs/indexer-key.pem:/usr/share/wazuh-indexer/certs/indexer-key.pem
+      - ./config/certs/root-ca.pem:/usr/share/wazuh-indexer/certs/root-ca.pem
+    ports:
+      - "${WAZUH_INDEXER_PORT}:9200"
+
+  wazuh.manager:
+    image: wazuh/wazuh-manager:${WAZUH_VERSION}
+    hostname: wazuh.manager
+    restart: always
+    depends_on:
+      - wazuh.indexer
+    environment:
+      - INDEXER_URL=https://wazuh.indexer:9200
+      - INDEXER_USERNAME=${WAZUH_INDEXER_USER}
+      - INDEXER_PASSWORD=${WAZUH_INDEXER_PASSWORD}
+      - API_USERNAME=${WAZUH_API_USER}
+      - API_PASSWORD=${WAZUH_API_PASSWORD}
+    volumes:
+      # Mount local_rules.xml via /wazuh-config-mount so ossec.conf is created first.
+      # The init script copies /wazuh-config-mount/etc/rules/ → /var/ossec/etc/rules/.
+      - ./configs/${LAB_CONFIG}/local_rules.xml:/wazuh-config-mount/etc/rules/local_rules.xml:ro
+    ports:
+      - "127.0.0.1:${WAZUH_API_PORT}:55000"
+      - "127.0.0.1:${WAZUH_MANAGER_PORT_UDP:-11514}:1514/udp"
+      - "127.0.0.1:${WAZUH_MANAGER_PORT_TCP:-11514}:1514/tcp"
+      - "127.0.0.1:${WAZUH_AUTH_PORT:-11515}:1515"
+      # Host-only-net bindings so an external lab agent (the AD DC on 192.168.56.x) can
+      # enrol + report. Distinct host ports (single-node already owns 192.168.56.1:1514/1515).
+      # Config-driven — no IP/port hardcoded in engine code.
+      - "${LAB_HOSTONLY_IP:-192.168.56.1}:${WAZUH_EXT_REPORT_PORT:-51514}:1514/udp"
+      - "${LAB_HOSTONLY_IP:-192.168.56.1}:${WAZUH_EXT_REPORT_PORT:-51514}:1514/tcp"
+      - "${LAB_HOSTONLY_IP:-192.168.56.1}:${WAZUH_EXT_AUTH_PORT:-51515}:1515"
+
+  # OPT-IN only (behind the "ui" profile). The RAMPART engine talks to the indexer
+  # and manager APIs directly — the dashboard is a human convenience, NOT needed for
+  # the validation loop / prove, and it is a heavy RAM consumer (~0.6–1.0 GB). Plain
+  # `docker compose up -d` SKIPS it; bring it up explicitly when you want the UI:
+  #   docker compose --profile ui up -d
+  wazuh.dashboard:
+    image: wazuh/wazuh-dashboard:${WAZUH_VERSION}
+    hostname: wazuh.dashboard
+    restart: always
+    profiles: ["ui"]
+    depends_on:
+      - wazuh.indexer
+    environment:
+      - INDEXER_USERNAME=${WAZUH_INDEXER_USER}
+      - INDEXER_PASSWORD=${WAZUH_INDEXER_PASSWORD}
+    ports:
+      - "${WAZUH_DASHBOARD_PORT}:5601"
+
+  target-ssh:
+    build:
+      context: ./target
+      args:
+        WAZUH_VERSION: ${WAZUH_VERSION}
+        TARGET_ROOT_PASSWORD: ${TARGET_ROOT_PASSWORD}
+    hostname: ${TARGET_HOST}
+    restart: always
+    depends_on:
+      - wazuh.manager
+    environment:
+      - WAZUH_MANAGER=wazuh.manager
+      - WAZUH_AGENT_NAME=${TARGET_HOST}
+    ports:
+      - "${TARGET_SSH_PORT}:22"
+    volumes:
+      - target-agent-keys:/var/ossec/etc/
+
+volumes:
+  indexer-data:
+  target-agent-keys:
