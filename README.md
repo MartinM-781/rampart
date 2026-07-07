@@ -210,8 +210,8 @@ and [`docs/BACKLOG.md`](docs/BACKLOG.md).
 
 RAMPART is a **clean-room** reconstruction: the repository was rebuilt from scratch, with no
 legacy proprietary code read or forked — only architecture *patterns* were re-implemented. It
-was developed with disciplined AI-assisted engineering: [`CLAUDE.md`](CLAUDE.md) is the agent
-operating spec (North Star, anti-spec to prevent scope drift, the sequencing gate), and
+was developed with disciplined AI-assisted engineering, governed by a strict operating spec
+(North Star, anti-spec to prevent scope drift, a sequencing gate) —
 [`docs/WORKLOG.md`](docs/WORKLOG.md) is the running engineering log.
 
 ## License
